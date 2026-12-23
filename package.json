@@ -1,6 +1,6 @@
 {
 	"name": "@live-daw-tools/als-parser",
-	"version": "1.0.3",
+	"version": "1.0.4",
 	"main": "index.js",
 	"scripts": {
 		"test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
@@ -9,7 +9,7 @@
 		"docs": "jsdoc -c jsdoc.config.json"
 	},
 	"repository": {
-		"url": "git@github.com:live-daw-tools/live-daw-info.git",
+		"url": "git+ssh://git@github.com/live-daw-tools/live-daw-info.git",
 		"type": "git"
 	},
 	"keywords": [],
