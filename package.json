@@ -17,17 +17,17 @@
 	"license": "ISC",
 	"description": "An experimental parser for Ableton Live Set files (  .als ) that extracts information about tracks, clips, and devices.",
 	"dependencies": {
-		"@elastic/micro-jq": "^1.8.0",
+		"@elastic/micro-jq": "^1.9.1",
 		"xml2js": "^0.6.2",
-		"yargs": "^18.0.0"
+		"yargs": "^18.2.1"
 	},
 	"type": "module",
 	"jest": {
 		"transform": {}
 	},
 	"devDependencies": {
-		"jest": "^30.2.0",
+		"jest": "^30.5.2",
 		"jsdoc": "4.0.5",
-		"lodash-es": "^4.17.22"
+		"lodash-es": "^4.18.1"
 	}
 }
