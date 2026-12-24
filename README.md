@@ -128,3 +128,8 @@ for await (const event of readZipContentsStreaming('/path/to/file.als')) {
 ## API Reference
 
 [JSDoc documentation](https://live-daw-tools.github.io/als-parser/)
+
+To publish the API reference, set **Settings → Pages → Build and deployment → Source**
+to **GitHub Actions**. The `Generate and Publish Docs` workflow generates and
+deploys the site; `docs/` is not committed, so selecting a branch and `/docs`
+as the source causes the default Pages build to fail.
