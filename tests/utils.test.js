@@ -1,6 +1,7 @@
 /**
  * Tests for pure utility functions in lib/utils.js
  */
+import { describe, expect, test } from 'vitest'
 import {
 	findKeyPaths,
 	findPropertiesByKey,

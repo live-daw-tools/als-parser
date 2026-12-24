@@ -16,6 +16,10 @@ Smallest possible library to work with Ableton Live Project directories and proj
 npm install node-als-parser
 ```
 
+## Testing
+
+Run the test suite with `pnpm test`, or use `pnpm watch` to rerun tests as files change.
+
 ## Basic Usage
 
 ```javascript

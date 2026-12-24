@@ -1,5 +1,6 @@
 import { LiveProject, LiveSet } from '../index.js'
 import path from 'node:path'
+import { expect, test } from 'vitest'
 
 const TEST_PROJECT_PATH = path.resolve(
 	'./tests/test-data/projects/Test Project',

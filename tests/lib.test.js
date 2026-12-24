@@ -1,5 +1,6 @@
 import * as lib from '../lib/utils.js'
 import _ from 'lodash-es'
+import { expect, test } from 'vitest'
 
 const TEST_FILE_PATH = './tests/test-data/projects/Michelle.als'
 const TEST_PROJECT_FOLDER = './tests/test-data/projects/Test Project'

@@ -1,5 +1,6 @@
 import { LiveSet } from '../index.js'
 import _ from 'lodash-es'
+import { expect, test } from 'vitest'
 
 const TEST_PROJECT_FILE = './tests/test-data/projects/Michelle.als'
 
