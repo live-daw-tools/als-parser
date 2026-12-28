@@ -1,3 +1,7 @@
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { gzipSync } from 'node:zlib'
 import { LiveSet } from '../index.js'
 import _ from 'lodash-es'
 import { expect, test } from 'vitest'
@@ -199,4 +203,34 @@ test('LiveSet parsed property exposes raw parsed XML', async () => {
 	expect(parsed).toHaveProperty('$')
 	expect(parsed).toHaveProperty('LiveSet')
 	expect(parsed.LiveSet).toHaveProperty('Tracks')
+})
+
+test.each([
+	[0, 0],
+	[1, 0],
+	[0, 1],
+	[1, 1],
+	[1, 2],
+])('summarizes %i audio and %i MIDI tracks', async (audio, midi) => {
+	const dir = mkdtempSync(join(tmpdir(), 'liveset-'))
+	try {
+		const file = join(dir, 'tracks.als')
+		const tracks = (type, count) =>
+			Array.from({ length: count }, (_, i) =>
+				`<${type}><Name><EffectiveName Value="${type} ${i}"/></Name></${type}>`,
+			).join('')
+		const xml = `<Ableton Creator="Ableton Live 12.0"><LiveSet><Tracks>${tracks('AudioTrack', audio)}${tracks('MidiTrack', midi)}</Tracks></LiveSet></Ableton>`
+		writeFileSync(file, gzipSync(xml))
+		const set = await LiveSet.create(file)
+		expect(set.trackCount).toBe(audio + midi)
+		for (const [type, count] of [['AudioTrack', audio], ['MidiTrack', midi]]) {
+			expect(set.tracks[type] ?? []).toEqual(
+				Array.from({ length: count }, (_, i) => ({
+					name: `${type} ${i}`, devices: [], plugins: [],
+				})),
+			)
+		}
+	} finally {
+		rmSync(dir, { recursive: true, force: true })
+	}
 })
