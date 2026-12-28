@@ -18,13 +18,13 @@
 	"description": "An experimental parser for Ableton Live Set files (  .als ) that extracts information about tracks, clips, and devices.",
 	"dependencies": {
 		"@elastic/micro-jq": "^1.9.1",
+		"lodash-es": "^4.18.1",
 		"xml2js": "^0.6.2",
 		"yargs": "^18.2.1"
 	},
 	"type": "module",
 	"devDependencies": {
 		"jsdoc": "4.0.5",
-		"lodash-es": "^4.18.1",
 		"vitest": "^5.1.2"
 	}
 }
