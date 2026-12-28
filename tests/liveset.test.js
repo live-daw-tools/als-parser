@@ -96,7 +96,7 @@ test('track and device parsing', async () => {
 
 	let kickTrack = set.tracks.AudioTrack[0]
 
-	console.log(kickTrack)
+	// console.log(kickTrack)
 
 	expect(kickTrack.name).toBe('Kick')
 	expect(kickTrack.devices.length).toBe(1)
